@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      /*
+            Conditional Statments :
+            1. Only if
+            2. if ..else
+            3. ladder if else
+            4. nested if else
+            5. multiple ifs
+            6. switch case
+        */
+
+      // only if
+
+      // let no = parseInt(prompt("Enter a number : "))
+      // console.log(no);
+      // if(no > 0){
+      //     console.log("Positive");
+      // }
+
+      //if else :
+      // if(no > 0){
+      //     console.log("Positive");
+      // }
+      // else{
+      //     console.log("Negative");
+      // }
+
+      //ladder if else :
+
+      // if(no > 0){
+      //     console.log("Positive");
+      // }
+      // else if(no < 0){
+      //     console.log("Negative");
+      // }
+      // else{
+      //     console.log("Zero");
+      // }
+
+      //nested if else :
+      // if(no > 0){
+      //     if(no % 2 == 0){
+      //         console.log("Number is Positive Even");
+      //     }
+      //     else{
+      //         console.log("Number is Positive Odd");
+      //     }
+      // }
+      // else if(no < 0){
+      //      if(no % 2 == 0){
+      //         console.log("Number is Negative Even");
+      //     }
+      //     else{
+      //         console.log("Number is Negative Odd");
+      //     }
+      // }
+      // else{
+      //     console.log("Zero");
+      // }
+
+      // if(no > 0){
+      //     console.log("Positive");
+      // }
+      // else if(no < 0){
+      //     console.log("Negative");
+      // }
+      // else{
+      //     console.log("Zero");
+      // }
+
+      //code
+      /*
+            if(){
+                //code
+            }
+
+            if(){
+                //code
+            }
+
+            if(){
+                //code
+            }
+
+            if(){
+                //code
+            }
+
+        */
+
+      /*
+            NoteCount 
+            Amt = 1260
+
+            n500 - > 2 -> 1260 - 1000 -> 260
+            n100 - > 2 -> 260 - 200 -> 60
+            n50  - > 1 -> 60 - 50 -> 1
+            n20  - > 0
+            n10  - > 1 -> 10 - 10 -> 0
+            n5 -> 0
+            n2 -> 0
+            n1 -> 0
+        */
+
+      let amt = Number(prompt("Enter a Amount : "));
+      let n500 = (n100 = n50 = n20 = n10 = n5 = n2 = n1 = 0);
+
+      if (amt >= 500) {
+        n500 = parseInt(amt / 500);
+        amt = amt - n500 * 500;
+      }
+      if (amt >= 100) {
+        n100 = parseInt(amt / 100);
+        amt = amt - n100 * 100;
+      }
+      if (amt >= 50) {
+        n50 = parseInt(amt / 50);
+        amt = amt - n50 * 50;
+      }
+
+      if (amt >= 20) {
+        n20 = parseInt(amt / 20);
+        amt = amt - n20 * 20;
+      }
+
+      if (amt >= 10) {
+        n10 = parseInt(amt / 10);
+        amt = amt - n10 * 10;
+      }
+
+      if (amt >= 5) {
+        n5 = parseInt(amt / 5);
+        amt = amt - n5 * 5;
+      }
+
+      if (amt >= 2) {
+        n2 = parseInt(amt / 2);
+        amt = amt - n2 * 2;
+      }
+
+      if (amt >= 1) {
+        n1 = parseInt(amt / 1);
+        amt = amt - n1 * 1;
+      }
+
+      console.log("Note500 : "+n500);
+      console.log("Note100 : "+n100);
+      console.log("Note50 : "+n50);
+      console.log("Note20 : "+n20);
+      console.log("Note10 : "+n10);
+      console.log("Note5 : "+n5);
+      console.log("Note2 : "+n2);
+      console.log("Note1 : "+n1);
+      
+    </script>
+  </head>
+  <body></body>
+</html>
