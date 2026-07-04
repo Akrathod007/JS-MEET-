@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        /*
+            * * * * *
+            * * * * *
+            * * * * *
+            * * * * *
+            * * * * *
+            
+            1 2 3 4 5
+            1 2 3 4 5
+            1 2 3 4 5
+            1 2 3 4 5
+            1 2 3 4 5
+
+            A B C D E
+            A B C D E
+            A B C D E
+            A B C D E
+            A B C D E
+        */
+
+        // for(let i=1;i<=5;i++){//row
+        //     let r = ""
+        //     for(let j=1;j<=5;j++){ //column
+        //         //r += "* " // r = r + "* " -> "" + "* " -> * + "* " -> * * 
+        //         // r += j + " "
+        //         // r += i + " "
+        //         // r += String.fromCharCode(64 + j) + " "
+        //         r += String.fromCharCode(64 + i) + " "
+        //     }
+        //     console.log(r);
+            
+        // }
+
+
+
+        // let s = "";
+        // s = s + "A"
+        // console.log(s);
+        // s = s + "B"
+        // console.log(s);
+
+
+        /*
+            *
+            * *
+            * * *
+            * * * *
+            * * * * *
+        */
+
+        // for(let i=1;i<=5;i++){
+        //     let r = "";
+        //     //          2<=2
+        //     for(let j=1;j<=i;j++){
+        //         // r += "* "    
+        //                 // r += j + " "
+        //         // r += i + " "
+        //         // r += String.fromCharCode(64 + j) + " "
+        //         r += String.fromCharCode(64 + i) + " "
+        //     }
+        //     console.log(r);
+            
+        // }
+
+        /*
+                *
+               **
+              ***
+             ****
+            *****    
+
+                *
+               **
+              ***
+             ****
+            *****
+           ******
+          *******
+         ********       
+        */
+
+        let no = parseInt(prompt("Enter a number : "));
+        // let ns = no-1
+        // let nstar = 1
+
+        // for(let i=1;i<=no;i++){
+        //     let r = ""
+        //     for(let j=1;j<=ns;j++){//space 
+        //         r += " "
+        //     }
+
+        //     for(let j=1;j<=nstar;j++){//star
+        //         r += "*"
+        //     }
+        //     ns--;
+        //     nstar++;
+        //     console.log(r);
+            
+        // }
+
+        for(let i=1;i<=no;i++){
+            let r = "";
+            // for(let j=1;j<=no-i;j++){//space
+            //     r += " "
+            // }
+
+            for(let j=no-i;j>=1;j--){
+                r += " "
+            }
+
+            for(let j=1;j<=i;j++){
+                r += "*"
+            }
+
+            console.log(r);
+            
+        }
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

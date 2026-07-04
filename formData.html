@@ -1,0 +1,109 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form name="myForm">
+        First Name : <input type="text" name="fName">
+        <br><br>
+        <input type="submit" value="SubmitForm" onclick="submitForm()">
+    </form>
+
+    <script>
+        function submitForm(){
+            // alert("Hello")
+            console.log(document.myForm.fName.value);
+            document.myForm
+        }
+    </script>
+</body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    Email : <input type="text" id="email" /> <br /><br />
+    Gender : <input type="radio" name="gender" value="Male" /> Male
+    <input type="radio" name="gender" value="Female" /> Female
+    <br />
+    <select name="country" id="country">
+      <option value="India">India</option>
+      <option value="USA">USA</option>
+      <option value="UK">UK</option>
+    </select>
+
+    <br /><br />
+    Hobbies : <input type="checkbox" name="hobbies" value="Reading" />Reading
+    <input type="checkbox" name="hobbies" value="Travelling" />Travelling
+    <input type="checkbox" name="hobbies" value="Cricket" />Cricket
+
+    <br /><br />
+    <textarea name="" id="address"></textarea>
+    <br /><br />
+    <input type="button" value="SubmitForm" onclick="submitForm()" />
+
+    <div id="emailPrint"></div>
+    <div id="genderPrint"></div>
+    <div id="countryPrint"></div>
+    <div id="hobbiePrint"></div>
+    <div id="addressPrint"></div>
+    <script>
+      let email = document.getElementById("email");
+      console.log(email);
+      let gender = document.getElementsByName("gender");
+      console.log(gender);
+      let country = document.getElementById("country");
+      console.log(country.value);
+      let hobbies = document.getElementsByName("hobbies");
+      let address = document.getElementById("address");
+      let emailPrint = document.getElementById("emailPrint");
+      console.log(emailPrint);
+      let genderPrint = document.getElementById("genderPrint");
+      let countryPrint = document.getElementById("countryPrint");
+      let hobbiePrint = document.getElementById("hobbiePrint");
+      let addressPrint = document.getElementById("addressPrint");
+      console.log(hobbies);
+
+      function submitForm() {
+        let hobbieSum = "";
+        console.log(email.value);
+        // document.write(email.value)
+        // emailPrint.innerText = "<b>Email : </b> "+email.value
+
+        emailPrint.innerHTML = "<b>Email : </b>" + email.value;
+        if (gender[0].checked) {
+          genderPrint.innerHTML = "<b>Gender :</b> " + gender[0].value;
+        }
+
+        if (gender[1].checked) {
+          genderPrint.innerHTML = "<b>Gender :</b> " + gender[1].value;
+        }
+
+        countryPrint.innerHTML = "<b>Country :</b>" + country.value;
+        if (hobbies[0].checked) {
+          //   hobbiePrint.innerHTML = "<b>Hobbies :</b>" + hobbies[0].value;
+          hobbieSum = hobbies[0].value;
+        }
+        if (hobbies[1].checked) {
+          //   hobbiePrint.innerHTML = "<b>Hobbies :</b>" + hobbies[1].value;
+          hobbieSum += " " + hobbies[1].value;
+        }
+        if (hobbies[2].checked) {
+          //   hobbiePrint.innerHTML = "<b>Hobbies :</b>" + hobbies[2].value;
+          hobbieSum += " " + hobbies[2].value;
+        }
+
+        hobbiePrint.innerHTML = "<b>Hobbies : </b>" + hobbieSum;
+        addressPrint.innerHTML = "<b>Address : </b>" + address.value
+      }
+    </script>
+  </body>
+</html>
