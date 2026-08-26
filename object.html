@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      //   let student1 = {
+      //     name: "Ram",
+      //     age: 23,
+      //     course: "CE",
+      //     // study:function(){
+      //     //     console.log("Student Studing");
+      //     // },
+      //     study: () => {
+      //       console.log("Student Studing");
+      //     },
+      //     sleep() {
+      //       console.log("Student Sleeping");
+      //     },
+      //     info:function(){
+      //         console.log(`Name : ${this.name} , age : ${this.age} and Course : ${this.course}`);
+      //     }
+      //   };
+
+      //   console.log(student1);
+      //   console.log(student1.name);
+      //   console.log(student1["course"]);
+
+      //   let x = "age";
+      //   console.log(student1.x);
+      //   console.log(student1[x]);
+
+      //   student1.age = 25;
+      //   console.log(student1);
+      //   student1.city = "Surat";
+      //   console.log(student1);
+
+      //   delete student1.city;
+      //   console.log(student1);
+
+      //   student1.study();
+      //   student1.sleep();
+      //   student1.info();
+
+      // console.log(student1.sleep);
+
+      //   let name = "Hi"
+      //   let age = 20
+
+      //   console.log("Name : "+name+" Age : "+age);
+      // console.log(`Name : ${name} and age : ${age}`);
+
+      // let employee = {
+      //     eid : 101,
+      //     eName : "Ram",
+      //     address : {
+      //         city : "Surat",
+      //         State : "Guj",
+      //         Country : "India"
+      //     },
+      //     sales : [10000,20000,30000]
+      // };
+
+      // console.log(employee);
+      // console.log(employee.address.State);
+      // // console.log(address);
+      // console.log(employee.sales[1]);
+
+    //   let employees = [
+    //     {
+    //       name: "Ram",
+    //       eid: 101,
+    //       salary: 20000,
+    //     },
+    //     {
+    //       name: "Shyam",
+    //       eid: 102,
+    //       salary: 25000,
+    //     },
+    //     {
+    //       name: "Manan",
+    //       eid: 103,
+    //       salary: 30000,
+    //     },
+    //   ];
+
+    //   console.log(employees);
+    //   console.log(employees[1].name);
+    //   console.log(Object.values(employees[2]));
+
+    //   for (let employee of employees) {
+    //     console.log(employee);
+
+    //     for (let e in employee) {
+    //       console.log(e + " -> " + employee[e]);
+    //     }
+    //   }
+
+    //   let student = {
+    //     name: "Ram",
+    //     age: 32,
+    //   };
+
+    //   console.log(Object.keys(student));
+    //   console.log(Object.values(student));
+    //   console.log(Object.entries(student));
+    //   console.log("age" in student);
+    //   console.log("City" in student);
+    //   console.log(student.hasOwnProperty("age"));
+    //   console.log(student.hasOwnProperty("city"));
+      
+
+    let student = {
+        name:"Ram",
+        age : 21
+    };
+
+    console.log(student);
+    
+    // Object.freeze(student.age)
+    // student.name = "Shyam"
+    // student.city = "Ahm"
+    // console.log(student);
+    
+    // console.log(student.name);
+
+    Object.seal(student)
+    student.name = "Shyam"
+    student.city = "Ahm"
+    delete student.age
+    console.log(student);
+    
+    
+      
+      
+    </script>
+  </head>
+  <body></body>
+</html>
