@@ -6,11 +6,15 @@
     <title>Document</title>
   </head>
   <body>
-    First Name : <input type="text" id="fName" /> <br /><br />
-    Email : <input type="email" id="email" /> <br /><br />
+    First Name : <input type="text" id="fName" />
+    <span id="fNameErr" style="color: red"></span>
+    <br /><br />
+    Email : <input type="email" id="email" /> 
+        <span id="emailErr" style="color: red;"></span>
+    <br /><br />
     Gender : <input type="radio" name="gender" value="Male" />Male
     <input type="radio" name="gender" value="Female" />Female
-
+    <span id="genderErr" style="color: red;"></span>
     <br /><br />
     Country :
     <select name="" id="country">
@@ -25,10 +29,10 @@
     <input type="checkbox" name="hobbies" value="Cricket" />Cricket
     <input type="checkbox" name="hobbies" value="Reading" />Reading
     <input type="checkbox" name="hobbies" value="Travelling" />Travelling
+    <span id="hobbiesErr"></span>
     <br /><br />
 
-    Address : <textarea id="address" cols="20" rows="7"></textarea>
-    <br><br>
+    Address : <textarea id="address" cols="20" rows="7"></textarea> <br /><br />
     <button onclick="submitData()">Submit</button>
 
     <div id="fNamePrint"></div>
@@ -39,50 +43,87 @@
     <div id="addressPrint"></div>
   </body>
   <script>
+    let fName = document.getElementById("fName");
+    let fNamePrint = document.getElementById("fNamePrint");
+    let emailPrint = document.getElementById("emailPrint");
+    let genderPrint = document.getElementById("genderPrint");
+    let countryPrint = document.getElementById("countryPrint");
+    let hobbiePrint = document.getElementById("hobbiePrint");
+    let addressPrint = document.getElementById("addressPrint");
+    let email = document.getElementById("email");
+    let gender = document.getElementsByName("gender");
+    let country = document.getElementById("country");
+    let hobbies = document.getElementsByName("hobbies");
+    let address = document.getElementById("address");
+
+    let fNameErr = document.getElementById("fNameErr");
+    let emailErr = document.getElementById("emailErr");
+    let genderErr = document.getElementById("genderErr");
+    let hobbiesErr = document.getElementById("hobbiesErr")
     function submitData() {
-      // alert("Hello")
-      let fName = document.getElementById("fName");
-      let fNamePrint = document.getElementById("fNamePrint");
-      let emailPrint = document.getElementById("emailPrint");
-      let genderPrint = document.getElementById("genderPrint");
-      let countryPrint = document.getElementById("countryPrint");
-      let hobbiePrint = document.getElementById("hobbiePrint");
-      let addressPrint = document.getElementById("addressPrint");
-      let email = document.getElementById("email");
-      let gender = document.getElementsByName("gender");
-      let country = document.getElementById("country");
-      let hobbies = document.getElementsByName("hobbies");
-      let address = document.getElementById("address")
       let hobbieSum = "";
+      let isValid = true;
+      // alert("Hello")
       console.log(gender);
 
       console.log(fName.value);
       console.log(email.value);
-      fNamePrint.innerHTML = "<h1>" + fName.value + "</h1>";
-      emailPrint.innerHTML = email.value;
 
-      if (gender[0].checked) {
-        genderPrint.innerHTML = gender[0].value;
+      if (fName.value == "") {
+        fNameErr.innerHTML = "Enter a First Name";
+        isValid = false;
       }
-      if (gender[1].checked) {
-        genderPrint.innerHTML = gender[1].value;
+      if(email.value == ""){
+        emailErr.innerHTML = "Enter a email"
+        isValid = false
       }
-
-      countryPrint.innerHTML = country.value;
-
-      if (hobbies[0].checked) {
-        hobbieSum += hobbies[0].value;
-      }
-      if (hobbies[1].checked) {
-        hobbieSum += " " + hobbies[1].value;
-      }
-      if (hobbies[2].checked) {
-        hobbieSum += " " + hobbies[2].value;
+      else if(email.value.indexOf("@") == -1 && email.value.indexOf(".") == -1){
+        emailErr.innerHTML = "Please Enter valid Email"
+        isValid = false;
       }
 
-      hobbiePrint.innerHTML = hobbieSum
+      if(!gender[0].checked && !gender[1].checked){
+        genderErr.innerHTML = "Please Select Gender";
+        isValid = false;
+      }
 
-      addressPrint.innerHTML = address.value
+      if(!hobbies[0].checked && !hobbies[1].checked && !hobbies[2].checked){
+        hobbiesErr.innerHTML = "Please Select at least one Hobbie"
+        isValid = false
+      }
+      if (!isValid) {
+        return;
+      } else {
+        fNameErr.innerHTML = "";
+        emailErr.innerHTML = "";
+        genderErr.innerHTML = "";
+        hobbiesErr.innerHTML = ""
+        fNamePrint.innerHTML = "<h1>" + fName.value + "</h1>";
+        emailPrint.innerHTML = email.value;
+
+        if (gender[0].checked) {
+          genderPrint.innerHTML = gender[0].value;
+        }
+        if (gender[1].checked) {
+          genderPrint.innerHTML = gender[1].value;
+        }
+
+        countryPrint.innerHTML = country.value;
+
+        if (hobbies[0].checked) {
+          hobbieSum += hobbies[0].value;
+        }
+        if (hobbies[1].checked) {
+          hobbieSum += " " + hobbies[1].value;
+        }
+        if (hobbies[2].checked) {
+          hobbieSum += " " + hobbies[2].value;
+        }
+
+        hobbiePrint.innerHTML = hobbieSum;
+
+        addressPrint.innerHTML = address.value;
+      }
     }
   </script>
 </html>
