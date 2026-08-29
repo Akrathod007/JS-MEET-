@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    First Name : <input type="text" id="fName" /> <br /><br />
+    Email : <input type="email" id="email" /> <br /><br />
+    Gender : <input type="radio" name="gender" value="Male" />Male
+    <input type="radio" name="gender" value="Female" />Female
+
+    <br /><br />
+    Country :
+    <select name="" id="country">
+      <option value="India">India</option>
+      <option value="USA">USA</option>
+      <option value="Indonesia">Indonesia</option>
+      <option value="UK">UK</option>
+    </select>
+
+    <br /><br />
+    Hobbies :
+    <input type="checkbox" name="hobbies" value="Cricket" />Cricket
+    <input type="checkbox" name="hobbies" value="Reading" />Reading
+    <input type="checkbox" name="hobbies" value="Travelling" />Travelling
+    <br /><br />
+
+    Address : <textarea id="address" cols="20" rows="7"></textarea>
+    <br><br>
+    <button onclick="submitData()">Submit</button>
+
+    <div id="fNamePrint"></div>
+    <div id="emailPrint"></div>
+    <div id="genderPrint"></div>
+    <div id="countryPrint"></div>
+    <div id="hobbiePrint"></div>
+    <div id="addressPrint"></div>
+  </body>
+  <script>
+    function submitData() {
+      // alert("Hello")
+      let fName = document.getElementById("fName");
+      let fNamePrint = document.getElementById("fNamePrint");
+      let emailPrint = document.getElementById("emailPrint");
+      let genderPrint = document.getElementById("genderPrint");
+      let countryPrint = document.getElementById("countryPrint");
+      let hobbiePrint = document.getElementById("hobbiePrint");
+      let addressPrint = document.getElementById("addressPrint");
+      let email = document.getElementById("email");
+      let gender = document.getElementsByName("gender");
+      let country = document.getElementById("country");
+      let hobbies = document.getElementsByName("hobbies");
+      let address = document.getElementById("address")
+      let hobbieSum = "";
+      console.log(gender);
+
+      console.log(fName.value);
+      console.log(email.value);
+      fNamePrint.innerHTML = "<h1>" + fName.value + "</h1>";
+      emailPrint.innerHTML = email.value;
+
+      if (gender[0].checked) {
+        genderPrint.innerHTML = gender[0].value;
+      }
+      if (gender[1].checked) {
+        genderPrint.innerHTML = gender[1].value;
+      }
+
+      countryPrint.innerHTML = country.value;
+
+      if (hobbies[0].checked) {
+        hobbieSum += hobbies[0].value;
+      }
+      if (hobbies[1].checked) {
+        hobbieSum += " " + hobbies[1].value;
+      }
+      if (hobbies[2].checked) {
+        hobbieSum += " " + hobbies[2].value;
+      }
+
+      hobbiePrint.innerHTML = hobbieSum
+
+      addressPrint.innerHTML = address.value
+    }
+  </script>
+</html>
